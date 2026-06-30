@@ -294,6 +294,7 @@ android_library {
     use_resource_processor: false,
     kotlincflags: [
         "-Xjvm-default=all",
+        "-XXLanguage:+ExplicitBackingFields",
     ],
 
 }
@@ -336,6 +337,7 @@ android_library {
     use_resource_processor: false,
     kotlincflags: [
         "-Xjvm-default=all",
+        "-XXLanguage:+ExplicitBackingFields",
     ],
 }
 

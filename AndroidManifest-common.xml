@@ -53,6 +53,7 @@
     <uses-permission android:name="android.permission.GET_ROLE_HOLDERS" />
     <uses-permission android:name="android.permission.OBSERVE_ROLE_HOLDERS" />
     <uses-permission android:name="android.permission.LAUNCH_DEFAULT_SEARCH_ENGINE_SETTINGS"/>
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
     <permission
         android:name="${applicationId}.permission.GRID_CONTROL"
@@ -135,6 +136,7 @@
         android:label="@string/derived_app_name"
         android:theme="@style/AppTheme"
         android:largeHeap="@bool/config_largeHeap"
+        android:localeConfig="@xml/locale_config"
         android:restoreAnyVersion="true"
         tools:replace="android:name"
         android:supportsRtl="true">
@@ -413,6 +415,9 @@
                 android:name="service.api.version"
                 android:value="7" />
         </service>
+
+        <activity android:name="com.android.launcher3.nexus.bottombar.lawnchair.BlankActivity" />
+        <activity android:name="com.android.launcher3.nexus.bottombar.preference.BottomBarPreferenceActivity" />
 
     </application>
 </manifest>
