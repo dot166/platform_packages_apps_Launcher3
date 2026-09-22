@@ -26,6 +26,10 @@ import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherModel
 import com.android.launcher3.R
 import com.android.launcher3.concurrent.annotations.Ui
+import com.android.launcher3.LauncherSettings.Favorites.CONTAINER_DESKTOP
+import com.android.launcher3.Utilities.qsbOnFirstScreen
+import com.android.launcher3.Workspace
+import com.android.launcher3.WorkspaceLayoutManager
 import com.android.launcher3.dagger.ApplicationContext
 import com.android.launcher3.homescreenfiles.HomeScreenFilesUpdate.Type.DELAYED_INIT
 import com.android.launcher3.homescreenfiles.HomeScreenFilesUpdate.Type.INCREMENTAL_UPDATE
@@ -246,7 +250,25 @@ constructor(
 
         Log.d(TAG, "Processing added items")
 
-        val knownItems = ArrayList<ItemInfo>()
+        val knownItems =
+            ArrayList<ItemInfo>().apply {
+                // NOTE: If necessary, reserve layout space for the search container. This is not
+                // required when [Flags.FLAG_INJECTABLE_MODEL_ITEMS] is enabled as injected items
+                // will already be accounted for in the [BgDataModel].
+                if (qsbOnFirstScreen()) {
+                    add(
+                        WorkspaceItemInfo().apply {
+                            cellX = 0
+                            cellY = 0
+                            container = CONTAINER_DESKTOP
+                            screenId = WorkspaceLayoutManager.FIRST_SCREEN_ID
+                            spanX = idp.numSearchContainerColumns
+                            spanY = 1
+                        }
+                    )
+                }
+            }
+
         addedItems
             .mapNotNull { file ->
                 // NOTE: The icon will be updated when the workspace item is bound to the view
