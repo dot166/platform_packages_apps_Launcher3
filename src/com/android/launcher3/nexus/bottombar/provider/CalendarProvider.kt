@@ -78,14 +78,14 @@ class CalendarProvider(context: Context) :
             data = ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, id)
         }
         val subComplication = location?.let {
-            if (!showLocation || location.isBlank()) return@let null
+            if (!showLocation || location!!.isBlank()) return@let null
             listOf(
                 SmartspaceIconTextView(
                     Icon.createWithResource(
                         context, R.drawable.ic_target_calendar_location
                     ),
-                    location,
-                    location,
+                    location!!,
+                    location!!,
                 )
             )
         } ?: listOf()
